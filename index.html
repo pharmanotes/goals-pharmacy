@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<!--
+  ══════════════════════════════════════════════════════
+   قائمة الملفات — عدّل هنا بس
+  ══════════════════════════════════════════════════════
+   كل ملف ترفعه بياخد سطر زي ده:
+
+    {
+      "year": "الفرقة الثالثة",
+      "term": "الترم الأول",
+      "subject": "Medicinal Chemistry-II",
+      "title": "محاضرة 3 — Titration",
+      "type": "محاضرة",
+      "file": "lecture-3.pdf",
+      "size": "1.4 MB",
+      "date": "2026-12-20"
+    }
+
+   • بين كل ملف واللي بعده فاصلة ,
+   • مفيش فاصلة بعد آخر ملف
+   • "file" هو اسم ملف الـ PDF زي ما هو مرفوع بالظبط
+  ══════════════════════════════════════════════════════
+-->
+<script id="site-data" type="application/json">
+{
+  "site": {
+    "name": "Goals Pharmacy",
+    "tagline": "مذكرات وسكاشن وامتحانات كلية الصيدلة، مرتبة بالفرقة والترم والمادة."
+  },
+  "years": [
+    "الفرقة الأولى",
+    "الفرقة الثانية",
+    "الفرقة الثالثة",
+    "الفرقة الرابعة",
+    "الفرقة الخامسة"
+  ],
+  "terms": [
+    "الترم الأول",
+    "الترم الثاني"
+  ],
+  "files": [
+    {
+      "year": "الفرقة الثالثة",
+      "term": "الترم الأول",
+      "subject": "Medicinal Chemistry-II",
+      "title": "محاضرة 1 — Assays",
+      "type": "محاضرة",
+      "file": "example-1.pdf",
+      "size": "48 KB",
+      "date": "2026-12-18"
+    },
+    {
+      "year": "الفرقة الثالثة",
+      "term": "الترم الأول",
+      "subject": "Medicinal Chemistry-II",
+      "title": "سكشن 2 — مسائل على Assays",
+      "type": "سكشن",
+      "file": "example-2.pdf",
+      "size": "42 KB",
+      "date": "2026-12-18"
+    },
+    {
+      "year": "الفرقة الثالثة",
+      "term": "الترم الأول",
+      "subject": "Pharmacokinetics",
+      "title": "امتحان ميدترم 2025",
+      "type": "امتحان",
+      "file": "example-3.pdf",
+      "size": "38 KB",
+      "date": "2026-12-18"
+    }
+  ]
+}
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f6b52">
+<title>Goals Pharmacy — مذكرات الصيدلة</title>
+<meta name="description" content="مذكرات وسكاشن وامتحانات كلية الصيدلة، مرتبة بالفرقة والترم والمادة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f6b52'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='38' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f5f7f5;
+  --surface:#ffffff;
+  --ink:#15211b;
+  --muted:#61706a;
+  --line:#e1e7e3;
+  --accent:#0f6b52;
+  --accent-dark:#0a5340;
+  --accent-soft:#e8f2ed;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(21,33,27,.05), 0 6px 18px rgba(21,33,27,.05);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Cairo","Noto Sans Arabic","Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:16px;
+  line-height:1.7;
+}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:760px;margin:0 auto;padding:0 16px}
+.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{width:auto;height:auto;overflow:visible;clip-path:none;inset-inline-start:12px;top:12px;background:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+
+/* header */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:saturate(180%) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{
+  width:36px;height:36px;flex:0 0 36px;border-radius:10px;
+  background:var(--accent);color:#fff;font-weight:700;font-size:19px;
+  display:flex;align-items:center;justify-content:center;direction:ltr;
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-name{font-weight:700;font-size:17px;direction:ltr;text-align:start}
+.brand-sub{font-size:12px;color:var(--muted)}
+.search{position:relative;flex:1 1 100%;order:3}
+.search-icon{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+#q{
+  width:100%;font:inherit;font-size:15px;color:var(--ink);
+  background:#f1f4f2;border:1px solid var(--line);border-radius:11px;
+  padding:11px 40px 11px 14px;outline:none;
+  -webkit-appearance:none;appearance:none;
+}
+#q::placeholder{color:#8b968f}
+#q:focus{background:#fff;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+#q::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;height:14px;width:14px;
+  background:no-repeat center/14px url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2361706a' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");cursor:pointer}
+
+/* layout */
+main{padding-top:22px;padding-bottom:40px;min-height:55vh}
+.hero{padding:6px 2px 22px}
+.hero h1{font-size:30px;line-height:1.2;margin:0 0 8px;letter-spacing:-.2px;direction:ltr;unicode-bidi:plaintext;text-align:right}
+.lead{margin:0 0 10px;color:#3d4a44;font-size:16px;max-width:34em}
+.stats{margin:0;font-size:13px;color:var(--muted)}
+.section-title{font-size:14px;font-weight:700;color:var(--muted);margin:0 0 10px;letter-spacing:.2px}
+
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-bottom:14px}
+.crumbs a{color:var(--accent);font-weight:600}
+.crumbs .sep{opacity:.5}
+.page-title{font-size:24px;line-height:1.3;margin:0 0 4px}
+.page-title.ltr{direction:ltr;unicode-bidi:plaintext;text-align:right}
+.page-sub{margin:0 0 20px;color:var(--muted);font-size:14px}
+
+/* cards */
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cards.two{grid-template-columns:1fr 1fr}
+.card{
+  display:flex;align-items:center;gap:12px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 16px;box-shadow:var(--shadow);
+}
+a.card:active{background:#fbfcfb}
+.card-body{flex:1;min-width:0}
+.card-title{display:block;font-weight:600;font-size:16px;line-height:1.4}
+.card-title.ltr{direction:ltr;unicode-bidi:plaintext;text-align:right}
+.card-meta{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.chev{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:#9aa6a0;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.year-card{display:block;position:relative;padding:16px;padding-inline-end:42px;min-height:78px}
+.year-card .chev{position:absolute;inset-inline-end:12px;top:50%;margin-top:-9px}
+.year-card .card-title{font-size:16px}
+.year-card.empty{opacity:.62}
+.count-pill{font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;font-weight:600}
+
+/* file list */
+.file-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.file-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 16px;box-shadow:var(--shadow);
+}
+.file-head{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+.file-title{font-size:16px;font-weight:600;margin:0;line-height:1.45;flex:1}
+.badge{
+  flex:0 0 auto;font-size:11.5px;font-weight:700;border-radius:7px;
+  padding:3px 9px;white-space:nowrap;margin-top:2px;
+}
+.badge-lecture{background:var(--accent-soft);color:var(--accent-dark)}
+.badge-section{background:#e8eefb;color:#26478f}
+.badge-exam{background:#fdf0e0;color:#8a5410}
+.badge-other{background:#eef0ef;color:#4d5a54}
+.file-meta{display:block;font-size:12.5px;color:var(--muted);margin:7px 0 12px;direction:ltr;unicode-bidi:plaintext;text-align:right}
+.file-meta .sep{opacity:.55;margin:0 7px}
+.file-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.file-where{flex:1 1 60%;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;font-size:12px;color:var(--muted);line-height:1.5}
+.file-where .wp{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.file-where .sep{opacity:.55}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--accent);color:#fff;font-weight:700;font-size:14px;
+  border-radius:10px;padding:9px 16px;white-space:nowrap;
+  border:0;cursor:pointer;
+}
+.btn:active{background:var(--accent-dark)}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* states */
+.empty-state,.error-state{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 18px;text-align:center;color:var(--muted);font-size:14.5px;
+}
+.error-state{border-color:#f0d5d2;background:#fdf6f5;color:#8c3b31;text-align:start}
+.error-state code{background:#fff;border:1px solid #f0d5d2;border-radius:6px;padding:1px 6px;direction:ltr;display:inline-block;font-size:13px}
+.skeleton{height:74px;border-radius:var(--radius);background:linear-gradient(90deg,#eef1ef,#f7f9f8,#eef1ef);background-size:200% 100%;animation:sh 1.2s linear infinite}
+@keyframes sh{from{background-position:200% 0}to{background-position:-200% 0}}
+
+/* footer */
+.footer{border-top:1px solid var(--line);background:#fff;padding:20px 0 26px;font-size:13px;color:var(--muted)}
+.footer p{margin:0 0 6px}
+.footer-note{font-size:12.5px;color:#7b8781}
+
+@media (min-width:560px){
+  .search{order:0;flex:1 1 220px;max-width:300px}
+  .hero h1{font-size:36px}
+  .cards.two{grid-template-columns:1fr 1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){.skeleton{animation:none}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#app">تخطَّ إلى المحتوى</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span class="brand-text">
+        <span class="brand-name">Goals Pharmacy</span>
+        <span class="brand-sub">مذكرات الصيدلة</span>
+      </span>
+    </a>
+    <div class="search">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      <input id="q" type="search" inputmode="search" placeholder="دوّر على مادة أو ملف" aria-label="ابحث عن مادة أو ملف" autocomplete="off" enterkeyhint="search">
+    </div>
+  </div>
+</header>
+
+<main id="app" class="wrap" tabindex="-1"></main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><strong>Goals Pharmacy</strong> — موقع طلابي مستقل، مش تابع لأي كلية أو جامعة.</p>
+    <p class="footer-note">الملفات هنا للمذاكرة الشخصية. لو الملف بتاع دكتور، ارجعه لأصحابه ومتنشرهوش في مكان عام.</p>
+  </div>
+</footer>
+
+<script>
+/* Goals Pharmacy — موقع مذكرات بسيط، بيقرأ كل حاجة من data/files.json */
+(function () {
+  "use strict";
+
+  var app = document.getElementById("app");
+  var qInput = document.getElementById("q");
+
+  var DATA = null;
+  var query = "";
+
+  /* ---------- helpers ---------- */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  // تطبيع عربي: نشيل التشكيل والهمزات ونتعامل مع ة/ه و ى/ي
+  function norm(s) {
+    return String(s || "")
+      .toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+      .replace(/[أإآٱ]/g, "ا")
+      .replace(/ى/g, "ي")
+      .replace(/ة/g, "ه")
+      .replace(/[^\p{L}\p{N}]+/gu, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  function enc(s) { return encodeURIComponent(String(s)); }
+  function dec(s) { try { return decodeURIComponent(String(s)); } catch (e) { return String(s); } }
+
+  function bytes(n) {
+    if (!n && n !== 0) return "";
+    if (n < 1024) return n + " B";
+    if (n < 1024 * 1024) return (n / 1024).toFixed(0) + " KB";
+    return (n / 1024 / 1024).toFixed(1) + " MB";
+  }
+  function arabicNum(n) {
+    return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; });
+  }
+  // عدّ عربي مظبوط: ١ ملف واحد / ملفين / ٣ ملفات / ١١ ملف
+  function count(n, forms) {
+    if (n === 1) return forms.one;
+    if (n === 2) return forms.two;
+    if (n >= 3 && n <= 10) return arabicNum(n) + " " + forms.few;
+    return arabicNum(n) + " " + forms.many;
+  }
+  function fileCount(n) { return count(n, { one: "ملف واحد", two: "ملفين", few: "ملفات", many: "ملف" }); }
+  function subjectCount(n) { return count(n, { one: "مادة واحدة", two: "مادتين", few: "مواد", many: "مادة" }); }
+  function resultCount(n) { return count(n, { one: "نتيجة واحدة", two: "نتيجتين", few: "نتايج", many: "نتيجة" }); }
+
+  function typeClass(t) {
+    var x = norm(t);
+    if (x.indexOf("محاضر") === 0) return "badge-lecture";
+    if (x.indexOf("سكشن") === 0) return "badge-section";
+    if (x.indexOf("امتحان") === 0 || x.indexOf("امتحانات") === 0) return "badge-exam";
+    return "badge-other";
+  }
+  function typeLabel(t) {
+    var raw = String(t || "").trim();
+    return raw || "ملف";
+  }
+
+  /* ---------- data shaping ---------- */
+  function allFiles() {
+    return (DATA && Array.isArray(DATA.files)) ? DATA.files.filter(function (f) {
+      return f && f.file && f.subject && f.year;
+    }) : [];
+  }
+  function yearList() {
+    var declared = Array.isArray(DATA.years) ? DATA.years.slice() : [];
+    var seen = {};
+    declared.forEach(function (y) { seen[norm(y)] = true; });
+    allFiles().forEach(function (f) {
+      if (!seen[norm(f.year)]) { seen[norm(f.year)] = true; declared.push(f.year); }
+    });
+    return declared;
+  }
+  function termList(year) {
+    var declared = Array.isArray(DATA.terms) ? DATA.terms.slice() : [];
+    var seen = {};
+    declared.forEach(function (t) { seen[norm(t)] = true; });
+    allFiles().forEach(function (f) {
+      if (f.year !== year) return;
+      if (!seen[norm(f.term)]) { seen[norm(f.term)] = true; declared.push(f.term); }
+    });
+    return declared;
+  }
+  function filesIn(year, term, subject) {
+    return allFiles().filter(function (f) {
+      return f.year === year && (term == null || f.term === term) && (subject == null || f.subject === subject);
+    });
+  }
+  function subjectsIn(year, term) {
+    var out = [], seen = {};
+    filesIn(year, term).forEach(function (f) {
+      if (!seen[f.subject]) { seen[f.subject] = true; out.push(f.subject); }
+    });
+    return out;
+  }
+
+  /* ---------- views ---------- */
+  function crumbs(items) {
+    var parts = ['<a href="#/">الرئيسية</a>'];
+    items.forEach(function (it, i) {
+      parts.push('<span class="sep">/</span>');
+      parts.push(it.href ? '<a href="' + it.href + '">' + esc(it.label) + "</a>" : "<span>" + esc(it.label) + "</span>");
+    });
+    return '<nav class="crumbs" aria-label="مسار التصفح">' + parts.join(" ") + "</nav>";
+  }
+
+  function chevron() {
+    return '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>';
+  }
+
+  function downloadIcon() {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg>';
+  }
+
+  function fileCard(f, showWhere) {
+    var ext = String(f.file).split(".").pop().toUpperCase();
+    var meta = [esc(ext)];
+    if (f.size) meta.push(esc(f.size));
+    else meta.push('<span data-size-for="' + esc(f.file) + '">…</span>');
+    if (f.date) meta.push(esc(f.date));
+    meta = meta.join('<span class="sep">·</span>');
+
+    var where = "";
+    if (showWhere) {
+      var raw = [f.year, f.term, f.subject].filter(Boolean);
+      var parts = raw.map(function (x, i) {
+        var tail = i < raw.length - 1 ? '<span class="sep">·</span>' : "";
+        return '<span class="wp" dir="auto">' + esc(x) + tail + "</span>";
+      });
+      where = '<span class="file-where">' + parts.join("") + "</span>";
+    }
+
+    return '<li class="file-card">' +
+      '<div class="file-head">' +
+        '<h3 class="file-title">' + esc(f.title || f.file) + "</h3>" +
+        '<span class="badge ' + typeClass(f.type) + '">' + esc(typeLabel(f.type)) + "</span>" +
+      "</div>" +
+      '<div class="file-meta">' + meta + "</div>" +
+      '<div class="file-foot">' + where +
+        '<a class="btn" href="' + esc(f.file) + '" download>' + downloadIcon() + "تحميل</a>" +
+      "</div>" +
+    "</li>";
+  }
+
+  function home() {
+    var years = yearList();
+    var total = allFiles().length;
+    var subj = {};
+    allFiles().forEach(function (f) { subj[f.year + "|" + f.subject] = true; });
+    var subjCount = Object.keys(subj).length;
+
+    var html = '<section class="hero">' +
+      "<h1>Goals Pharmacy</h1>" +
+      '<p class="lead">' + esc(DATA.site && DATA.site.tagline || "مذكرات وسكاشن وامتحانات كلية الصيدلة، مرتبة بالفرقة والترم والمادة.") + "</p>" +
+      '<p class="stats">' + esc(subjectCount(subjCount)) + " · " + esc(fileCount(total)) + "</p>" +
+      "</section>";
+
+    if (!total) {
+      html += '<div class="empty-state">لسه مفيش ملفات مرفوعة. أول ما تضيف ملف في <code>data/files.json</code> هيظهر هنا.</div>';
+      return html;
+    }
+
+    html += '<h2 class="section-title">اختار الفرقة</h2><ul class="cards two">';
+    years.forEach(function (y) {
+      var files = filesIn(y);
+      var n = subjectsIn(y).length;
+      var meta = files.length ? esc(subjectCount(n)) + " · " + esc(fileCount(files.length)) : "لسه فاضي";
+      html += '<li><a class="card year-card' + (files.length ? "" : " empty") + '" href="#/year/' + enc(y) + '">' +
+        '<span class="card-title">' + esc(y) + "</span>" +
+        '<span class="card-meta">' + meta + "</span>" + (files.length ? chevron() : "") + "</a></li>";
+    });
+    html += "</ul>";
+
+    var recent = allFiles().slice().sort(function (a, b) {
+      return String(b.date || "").localeCompare(String(a.date || ""));
+    }).slice(0, 4);
+    if (recent.length) {
+      html += '<h2 class="section-title" style="margin-top:26px">أحدث الملفات</h2>' +
+        '<ul class="file-list">' + recent.map(function (f) { return fileCard(f, true); }).join("") + "</ul>";
+    }
+    return html;
+  }
+
+  function yearView(year) {
+    var terms = termList(year);
+    var files = filesIn(year);
+    if (!files.length) {
+      return crumbs([{ label: year }]) + '<h1 class="page-title">' + esc(year) + "</h1>" +
+        '<div class="empty-state">مفيش ملفات في الفرقة دي لسه.</div>';
+    }
+    var html = crumbs([{ label: year }]) +
+      '<h1 class="page-title">' + esc(year) + "</h1>" +
+      '<p class="page-sub">' + esc(subjectCount(subjectsIn(year).length)) + " · " + esc(fileCount(files.length)) + " — اختار الترم</p>" +
+      '<ul class="cards">';
+    terms.forEach(function (t) {
+      var tf = filesIn(year, t);
+      if (!tf.length) return;
+      html += '<li><a class="card" href="#/year/' + enc(year) + "/term/" + enc(t) + '">' +
+        '<span class="card-body"><span class="card-title">' + esc(t) + "</span>" +
+        '<span class="card-meta">' + esc(subjectCount(subjectsIn(year, t).length)) + " · " + esc(fileCount(tf.length)) + "</span></span>" +
+        chevron() + "</a></li>";
+    });
+    html += "</ul>";
+    return html;
+  }
+
+  function termView(year, term) {
+    var subjects = subjectsIn(year, term);
+    if (!subjects.length) {
+      return crumbs([{ label: year, href: "#/year/" + enc(year) }, { label: term }]) +
+        '<h1 class="page-title">' + esc(term) + "</h1>" +
+        '<div class="empty-state">مفيش مواد في الترم ده لسه.</div>';
+    }
+    var html = crumbs([{ label: year, href: "#/year/" + enc(year) }, { label: term }]) +
+      '<h1 class="page-title">' + esc(term) + "</h1>" +
+      '<p class="page-sub">' + esc(year) + " — " + esc(fileCount(filesIn(year, term).length)) + "، اختار المادة</p>" +
+      '<ul class="cards">';
+    subjects.forEach(function (s) {
+      var sf = filesIn(year, term, s);
+      html += '<li><a class="card" href="#/subject/' + enc(year) + "/" + enc(term) + "/" + enc(s) + '">' +
+        '<span class="card-body"><span class="card-title ltr">' + esc(s) + "</span>" +
+        '<span class="card-meta">' + esc(fileCount(sf.length)) + "</span></span>" +
+        chevron() + "</a></li>";
+    });
+    html += "</ul>";
+    return html;
+  }
+
+  function subjectView(year, term, subject) {
+    var files = filesIn(year, term, subject);
+    var head = crumbs([
+      { label: year, href: "#/year/" + enc(year) },
+      { label: term, href: "#/year/" + enc(year) + "/term/" + enc(term) },
+      { label: subject }
+    ]) +
+      '<h1 class="page-title ltr">' + esc(subject) + "</h1>" +
+      '<p class="page-sub">' + esc(year) + " · " + esc(term) + " · " + esc(fileCount(files.length)) + "</p>";
+    if (!files.length) return head + '<div class="empty-state">مفيش ملفات في المادة دي لسه.</div>';
+    return head + '<ul class="file-list">' + files.map(function (f) { return fileCard(f, false); }).join("") + "</ul>";
+  }
+
+  function searchView(q) {
+    var nq = norm(q);
+    var words = nq.split(" ").filter(Boolean);
+    var hits = allFiles().filter(function (f) {
+      var hay = norm([f.subject, f.title, f.type, f.year, f.term].join(" "));
+      return words.every(function (w) { return hay.indexOf(w) !== -1; });
+    });
+    var head = '<h1 class="page-title">نتايج البحث</h1>' +
+      '<p class="page-sub">' + (hits.length ? esc(resultCount(hits.length)) + " عن " : "مفيش نتيجة عن ") + "«" + esc(q) + "»</p>";
+    if (!hits.length) {
+      return head + '<div class="empty-state">جرّب كلمة أقصر، أو دوّر باسم المادة زي <strong>Medicinal</strong> أو <strong>امتحان</strong>.</div>';
+    }
+    return head + '<ul class="file-list">' + hits.map(function (f) { return fileCard(f, true); }).join("") + "</ul>";
+  }
+
+  function errorView(msg) {
+    return '<div class="error-state"><strong>مش قادر أقرأ ملف البيانات.</strong><br>' + esc(msg) +
+      "<br><br>اتأكد إن الملف <code>data/files.json</code> موجود وإن الأقواس <code>{ }</code> و<code>[ ]</code> والفاصلة بين كل ملف واللي بعده مظبوطين. لو لسه معدّل حاجة، رجّع آخر سطر ضفته وشوف لو المشكلة اتحلت.</div>";
+  }
+
+  /* ---------- router ---------- */
+  function route() {
+    var raw = location.hash.replace(/^#\/?/, "");
+    var parts = raw.split("/").map(dec);
+    if (!DATA) return;
+
+    if (query) { app.innerHTML = searchView(query); return; }
+
+    try {
+      if (!raw) app.innerHTML = home();
+      else if (parts[0] === "year" && parts[1] && !parts[2]) app.innerHTML = yearView(parts[1]);
+      else if (parts[0] === "year" && parts[2] === "term" && parts[3] && !parts[4]) app.innerHTML = termView(parts[1], parts[3]);
+      else if (parts[0] === "subject" && parts[3]) app.innerHTML = subjectView(parts[1], parts[2], parts[3]);
+      else app.innerHTML = home();
+    } catch (e) {
+      app.innerHTML = errorView("حصل خطأ في عرض الصفحة.");
+      if (window.console) console.error(e);
+    }
+    fillSizes();
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- أحجام الملفات لو مش مكتوبة في JSON ---------- */
+  function fillSizes() {
+    var nodes = app.querySelectorAll("[data-size-for]");
+    Array.prototype.forEach.call(nodes, function (node) {
+      var url = node.getAttribute("data-size-for");
+      if (node.dataset.done) return;
+      node.dataset.done = "1";
+      fetch(url, { method: "HEAD" }).then(function (r) {
+        var len = r.headers.get("content-length");
+        node.textContent = r.ok && len ? bytes(+len) : "";
+        if (!node.textContent) node.parentNode.removeChild(node);
+      }).catch(function () {
+        if (node.parentNode) node.parentNode.removeChild(node);
+      });
+    });
+  }
+
+  /* ---------- boot ---------- */
+  function start(data) {
+    if (!data || typeof data !== "object") throw new Error("الملف مش فيه بيانات صحيحة.");
+    if (!Array.isArray(data.files)) throw new Error("مفيش قائمة اسمها files.");
+    DATA = data;
+    route();
+  }
+
+  function boot() {
+    // نسخة الملف الواحد: البيانات جوه نفس الصفحة. النسخة المرتبة: من data/files.json
+    var inline = document.getElementById("site-data");
+    if (inline) {
+      try { start(JSON.parse(inline.textContent)); }
+      catch (e) { app.innerHTML = errorView(String(e && e.message || e)); }
+    } else {
+      fetch("data/files.json", { cache: "no-store" })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(start)
+        .catch(function (e) {
+          app.innerHTML = errorView(String(e && e.message || e));
+        });
+    }
+
+    qInput.addEventListener("input", function () {
+      query = qInput.value.trim();
+      route();
+    });
+    qInput.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { qInput.value = ""; query = ""; route(); }
+    });
+    window.addEventListener("hashchange", function () {
+      if (qInput.value) { qInput.value = ""; query = ""; }
+      route();
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+
+</script>
+</body>
+</html>
