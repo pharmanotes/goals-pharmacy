@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6b52">
+<title>دليل الأدوية — Goals Pharmacy</title>
+<meta name="description" content="مرجع أدوية ببيانات اللافتة الرسمية من openFDA: الاستخدام، الجرعة، موانع الاستعمال، التحذيرات والتفاعلات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f7f5; --surface:#fff; --ink:#12201a; --muted:#6b7c73;
+  --accent:#0f6b52; --accent-2:#1a8a63; --line:#e3e9e5; --soft:#eef4f0;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16px; line-height:1.7; -webkit-text-size-adjust:100%;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom));
+}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(244,247,245,.94);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+.tb{display:flex;align-items:center;gap:10px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;min-width:0}
+.brand-mark{width:34px;height:34px;border-radius:10px;object-fit:cover;display:block;flex:0 0 34px}
+.bn{font-weight:800;font-size:15px;line-height:1.15}
+.bs{font-size:11.5px;color:var(--muted);line-height:1.2}
+.iconbtn{
+  margin-inline-start:auto;display:none;align-items:center;gap:6px;
+  font:inherit;font-size:13px;font-weight:600;color:var(--accent);
+  background:var(--soft);border:0;border-radius:999px;padding:8px 14px;cursor:pointer;
+}
+.iconbtn.show{display:inline-flex}
+h1{font-size:24px;margin:20px 0 4px;font-weight:800;letter-spacing:-.2px}
+.lead{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+.searchbar{position:relative;margin:0 0 8px}
+.searchbar svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round}
+#q{
+  width:100%;font:inherit;font-size:16px;padding:14px 14px 14px 44px;
+  border:1px solid var(--line);border-radius:14px;background:var(--surface);
+  color:var(--ink);direction:ltr;text-align:start;box-shadow:0 1px 2px rgba(18,32,26,.04);
+}
+#q:focus{outline:2px solid var(--accent-2);outline-offset:1px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;margin:0;list-style:none;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;font:inherit;font-size:13px;padding:8px 14px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;
+  direction:ltr;white-space:nowrap;
+}
+.chip:active{background:var(--soft)}
+h2.sec{font-size:16px;font-weight:800;margin:22px 0 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{
+  display:flex;align-items:center;gap:10px;min-height:76px;text-align:start;font:inherit;cursor:pointer;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:12px;color:var(--ink);
+}
+.cat:active{background:#f7faf8}
+.cat .ic{
+  width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:flex;
+  align-items:center;justify-content:center;font-size:20px;
+}
+.cat .nm{font-size:13.5px;font-weight:700;line-height:1.3}
+.cat .ct{font-size:11.5px;color:var(--muted)}
+.row{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:start;font:inherit;cursor:pointer;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 14px;
+  margin:0 0 9px;color:var(--ink);
+}
+.row:active{background:#f7faf8}
+.row .txt{min-width:0;flex:1}
+.row .t1{font-weight:700;font-size:15px;direction:ltr;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t2{font-size:12.5px;color:var(--muted);direction:ltr;text-align:start;margin-top:1px}
+.row .arw{color:#b9c7c0;font-size:18px;line-height:1}
+.tag{display:inline-block;font-size:11px;color:var(--accent);background:var(--soft);border-radius:7px;padding:2px 8px;margin-top:6px}
+.msg{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:13.5px}
+.msg.cnt{padding:2px 2px 10px;border:0;background:none;font-size:12.5px;font-weight:700}
+.msg.err{border-color:#f2d8d8;background:#fdf5f5;color:#98302f}
+.hero{
+  background:linear-gradient(150deg,#1a8a63,#0d5c46);color:#fff;border-radius:20px;
+  padding:18px;margin:14px 0 18px;
+}
+.hero .h1{font-size:22px;font-weight:800;direction:ltr;text-align:start;line-height:1.25}
+.hero .h2{font-size:13px;opacity:.85;direction:ltr;text-align:start;margin-top:2px}
+.hero .facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.hero .fact{font-size:11.5px;background:rgba(255,255,255,.18);border-radius:8px;padding:4px 10px;direction:ltr}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:11px 0}
+.card h3{font-size:14px;margin:0 0 8px;color:var(--accent);font-weight:800}
+.card .en{direction:ltr;text-align:start;font-size:13.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.card .en.cl{max-height:180px;overflow:hidden;position:relative}
+.card .en.cl:after{content:'';position:absolute;inset-inline:0;bottom:0;height:56px;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff)}
+.more{font:inherit;font-size:12.5px;background:none;border:0;color:var(--accent);padding:8px 0 0;cursor:pointer;font-weight:700}
+.note{font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:26px;padding-top:14px}
+footer{color:var(--muted);font-size:11.5px;text-align:center;margin:22px 0 0}
+[hidden]{display:none !important}
+
+
+/* ================= theme: صيدلية شفاء look ================= */
+:root{
+  --bg:#f8fafc; --surface:#fff; --ink:#0f172a; --muted:#64748b;
+  --accent:#0f766e; --accent-2:#0284c7; --line:#e2e8f0; --soft:#ccfbf1;
+  --radius:16px; --shadow:0 10px 30px rgba(15,23,42,.06);
+}
+.wrap{max-width:1120px;padding:0 18px}
+.topbar{background:rgba(255,255,255,.94);backdrop-filter:blur(10px)}
+.tb{min-height:70px}
+.brand-mark{border-radius:12px;background:linear-gradient(135deg,#0f766e,#0284c7)}
+.bn{font-size:1.1rem;font-weight:800;color:#0f766e}
+.bs{font-size:.75rem}
+h1{
+  font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;text-align:center;
+  margin:26px 0 8px;letter-spacing:0;
+}
+.lead{text-align:center;font-size:.95rem;margin:0 auto 20px;max-width:34em}
+.searchbar{max-width:640px;margin:0 auto 10px}
+#q{
+  border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);
+  padding:15px 16px 15px 46px;font-size:.98rem;
+}
+#q:focus{outline:none;border-color:#0f766e;box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+.chips{justify-content:center;padding:14px 0 18px}
+.chip{border-radius:999px;font-weight:700;font-size:.82rem;color:var(--muted);padding:9px 16px}
+.chip:active{background:var(--soft)}
+h2.sec{
+  font-size:1.35rem;font-weight:800;text-align:center;margin:34px 0 18px;
+}
+.grid2{grid-template-columns:repeat(4,1fr);gap:14px}
+.cat{
+  flex-direction:column;text-align:center;gap:9px;padding:20px 14px;
+  border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);
+  background:var(--surface);transition:.2s ease;
+}
+.cat:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(15,23,42,.09);border-color:#ccfbf1}
+.cat .ic{width:52px;height:52px;flex:0 0 52px;border-radius:16px}
+.cat .nm{font-size:.95rem;font-weight:800;line-height:1.35}
+.cat .ct{font-size:.78rem;color:var(--muted)}
+.row{
+  border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);
+  box-shadow:var(--shadow);padding:16px 18px;margin-bottom:12px;
+}
+.row .t1{font-size:1rem;font-weight:800}
+.row .t2{font-size:.82rem;color:var(--muted)}
+.card{
+  border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);
+  box-shadow:var(--shadow);padding:20px 22px;margin-bottom:14px;
+}
+.card h3{font-size:1rem;font-weight:800;color:#0f766e;margin:0 0 8px}
+.en{font-size:.95rem;line-height:1.75;color:#1e293b}
+.more{color:#0f766e;font-weight:700;font-size:.85rem;background:none;border:none;cursor:pointer;padding:8px 0 0;font-family:inherit}
+.hero{
+  border-radius:22px;padding:26px 24px;margin:8px 0 18px;
+  background:linear-gradient(135deg,#0f766e,#0284c7);color:#fff;
+  box-shadow:0 14px 34px rgba(15,118,110,.22);
+}
+.hero .h1{font-size:1.7rem;font-weight:800;color:#fff;margin:0}
+.hero .h2{font-size:.9rem;color:rgba(255,255,255,.88);margin:2px 0 12px}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.fact{background:rgba(255,255,255,.18);color:#fff;font-size:.75rem;font-weight:700;padding:5px 12px;border-radius:999px}
+.note{font-size:.78rem;color:var(--muted);text-align:center;margin:22px 0 8px}
+.note a{color:#0f766e;font-weight:700}
+.msg{border-radius:14px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow)}
+.msg.cnt{border:none;background:none;box-shadow:none;text-align:center;font-weight:700;font-size:.8rem;padding:4px 0 12px}
+.msg.err{background:#fdf5f5;border-color:#f2d8d8;color:#98302f}
+.iconbtn{background:#ccfbf1;color:#0f766e;font-weight:700}
+@media (max-width: 900px){ .grid2{grid-template-columns:repeat(2,1fr)} }
+@media (max-width: 560px){
+  h1{font-size:1.6rem}
+  .grid2{gap:10px}
+  .cat{padding:16px 10px}
+  .cat .ic{width:44px;height:44px;flex:0 0 44px}
+  .cat .nm{font-size:.85rem}
+  .card{padding:16px}
+  .hero{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap tb">
+    <a class="brand" href="#" id="homeLink">
+      <img class="brand-mark" id="brandMark" alt="" width="34" height="34">
+      <span><span class="bn">Goals Pharmacy</span><br><span class="bs">دليل الأدوية</span></span>
+    </a>
+    <button class="iconbtn" id="backBtn" type="button">← رجوع</button>
+  </div>
+</div>
+
+<main class="wrap">
+  <!-- HOME -->
+  <section id="home">
+    <h1>دور على دواء</h1>
+    <p class="lead">اكتب الاسم العلمي أو التجاري بالإنجليزي، أو تصفح حسب الفئة. البيانات من اللافتة الرسمية لـ FDA.</p>
+    <div class="searchbar">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      <input id="q" type="search" placeholder="metformin, augmentin, omeprazole…" dir="ltr" autocapitalize="none" autocorrect="off" spellcheck="false">
+    </div>
+    <ul class="chips" id="chips"></ul>
+
+    <div id="homeResults"></div>
+
+    <div id="browse">
+      <h2 class="sec">تصفح حسب الفئة</h2>
+      <div class="grid2" id="cats"></div>
+      <h2 class="sec">أدوية شائعة</h2>
+      <div id="popular"></div>
+    </div>
+  </section>
+
+  <!-- LIST -->
+  <section id="list" hidden>
+    <h1 id="listTitle"></h1>
+    <p class="lead" id="listSub"></p>
+    <div id="listBody"></div>
+  </section>
+
+  <!-- DETAIL -->
+  <section id="detail" hidden>
+    <div id="detailBody"></div>
+  </section>
+
+  <p class="note">
+    كل المعلومات من اللافتة الرسمية (Drug Label) المنشورة على openFDA. دي أداة للمذاكرة والمراجعة، مش بديل عن الطبيب أو الصيدلي، والجرعات لازم تتراجع من مصدرك الرسمي.
+  </p>
+  <footer>Goals Pharmacy — دليل الأدوية</footer>
+</main>
+
+<script>
+/* ---------- data ---------- */
+
+const ICONS={
+ pain:'<rect x="3" y="9" width="18" height="7" rx="3.5"/><path d="M12 9v7"/>',
+ abx:'<path d="M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5z"/>',
+ bp:'<path d="M2.5 12h3.6l1.9-4.6 3.1 9.2 2.1-5.2 1.4 2.2h6.9"/>',
+ dm:'<path d="M12 3s6 6.2 6 10a6 6 0 0 1-12 0c0-3.8 6-10 6-10z"/>',
+ gi:'<path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M9.5 11V7a2.5 2.5 0 0 1 5 0"/>',
+ aller:'<path d="M6.8 17.5a3.6 3.6 0 0 1 .4-7.2 5 5 0 0 1 9.6 1.2 3.4 3.4 0 0 1 1.4 6H6.8Z"/><path d="M9 20.5h.01M13 21h.01M17 20.5h.01"/>',
+ resp:'<path d="M12 4.5V14"/><path d="M9.5 9.5C6.5 10.5 4.5 12.5 4.5 15.5A4 4 0 0 0 9.5 19V9.5Z"/><path d="M14.5 9.5c3 1 5 3 5 6A4 4 0 0 1 14.5 19V9.5Z"/>',
+ ster:'<path d="M9 3h6v3.6l1.8 3.2v9.2a2 2 0 0 1-2 2H9.2a2 2 0 0 1-2-2v-9.2L9 6.6V3Z"/><path d="M7.2 13h9.6"/>',
+ fung:'<path d="M4 11.5a8 8 0 0 1 16 0H4Z"/><path d="M10 11.5V17a2 2 0 0 0 4 0v-5.5"/>',
+ viral:'<ellipse cx="12" cy="13" rx="3.8" ry="4.8"/><path d="M9.4 8.9 7.6 6.4M14.6 8.9l1.8-2.5M8.2 12H5.4M18.6 12h-2.8M8.6 16.2 6.4 17.6M15.4 16.2l2.2 1.4"/>',
+ heart:'<path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9z"/><path d="M7.8 12.2h2.1l1.1-2 1.6 3.4 1.1-1.4h2.5"/>',
+ psych:'<path d="M11 4.2a3 3 0 0 0-3 3 3 3 0 0 0-1.2 5.6A3 3 0 0 0 11 17.4V4.2Z"/><path d="M13 4.2a3 3 0 0 1 3 3 3 3 0 0 1 1.2 5.6A3 3 0 0 1 13 17.4V4.2Z"/>',
+ thy:'<ellipse cx="8" cy="12" rx="4" ry="5"/><ellipse cx="16" cy="12" rx="4" ry="5"/><path d="M12 7.6v8.8"/>',
+ vit:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.2 5.2 7 7M17 17l1.8 1.8M18.8 5.2 17 7M7 17l-1.8 1.8"/>'
+};
+function icon(id){
+  return '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[id]||ICONS.pain)+'</svg>';
+}
+
+const CATS = [
+  {id:'pain',  nm:'مسكنات وخافض حرارة', ic:'💊', bg:'#fdecec', drugs:['paracetamol','ibuprofen','diclofenac','aspirin','naproxen','tramadol']},
+  {id:'abx',   nm:'مضادات حيوية',        ic:'🦠', bg:'#e9f2fd', drugs:['amoxicillin','azithromycin','ceftriaxone','ciprofloxacin','doxycycline','clarithromycin']},
+  {id:'bp',    nm:'أدوية الضغط',          ic:'🫀', bg:'#fdeaea', drugs:['amlodipine','lisinopril','losartan','bisoprolol','hydrochlorothiazide','valsartan']},
+  {id:'dm',    nm:'أدوية السكر',          ic:'🩸', bg:'#fdf1e7', drugs:['metformin','gliclazide','sitagliptin','empagliflozin','insulin glargine']},
+  {id:'gi',    nm:'أدوية المعدة',         ic:'🍽️', bg:'#eef7ea', drugs:['omeprazole','esomeprazole','famotidine','domperidone','ondansetron','lactulose']},
+  {id:'aller', nm:'مضادات الهيستامين',    ic:'🤧', bg:'#f0eefb', drugs:['cetirizine','loratadine','fexofenadine','chlorpheniramine','diphenhydramine']},
+  {id:'resp',  nm:'أدوية الصدر والربو',   ic:'🫁', bg:'#e8f6f7', drugs:['salbutamol','budesonide','montelukast','ipratropium','fluticasone']},
+  {id:'ster',  nm:'كورتيزون ومضاد التهاب',ic:'🧴', bg:'#fdf0f4', drugs:['prednisolone','dexamethasone','hydrocortisone','betamethasone']},
+  {id:'fung',  nm:'مضادات الفطريات',      ic:'🍄', bg:'#f3f0e8', drugs:['fluconazole','clotrimazole','terbinafine','nystatin','itraconazole']},
+  {id:'viral', nm:'مضادات الفيروسات',     ic:'🧬', bg:'#eef0fb', drugs:['acyclovir','oseltamivir','valacyclovir']},
+  {id:'heart', nm:'القلب والكوليسترول',   ic:'❤️', bg:'#fdecec', drugs:['atorvastatin','rosuvastatin','furosemide','digoxin','warfarin','clopidogrel']},
+  {id:'psych', nm:'أعصاب ونفسية',         ic:'🧠', bg:'#f0eefb', drugs:['sertraline','fluoxetine','escitalopram','alprazolam','diazepam']},
+  {id:'thy',   nm:'الغدة الدرقية',        ic:'🦋', bg:'#fdf3e6', drugs:['levothyroxine','carbimazole','methimazole']},
+  {id:'vit',   nm:'فيتامينات ومكملات',    ic:'🍊', bg:'#fdf6e3', drugs:['cholecalciferol','folic acid','ferrous sulfate','cyanocobalamin','calcium carbonate','zinc sulfate']}
+];
+const POPULAR = ['paracetamol','metformin','amoxicillin','omeprazole','ibuprofen','atorvastatin','cetirizine','salbutamol'];
+
+/* ---------- helpers ---------- */
+const API='https://api.fda.gov/drug/label.json';
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n;};
+const first=a=>(a&&a.length)?a[0]:'';
+const SECTIONS=[
+ ['boxed_warning','تحذير في إطار'],
+ ['indications_and_usage','الاستخدام'],
+ ['dosage_and_administration','الجرعة وطريقة الاستخدام'],
+ ['dosage_forms_and_strengths','الأشكال والتركيزات'],
+ ['contraindications','موانع الاستعمال'],
+ ['warnings_and_cautions','تحذيرات'],
+ ['drug_interactions','التفاعلات الدوائية'],
+ ['adverse_reactions','الأعراض الجانبية'],
+ ['use_in_specific_populations','فئات معينة'],
+ ['pregnancy','الحمل'],
+ ['nursing_mothers','الرضاعة']
+];
+
+/* brand mark */
+(function(){
+  const i=$('#brandMark'); i.src='apple-touch-icon.png';
+  i.onerror=()=>{i.src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f6b52'/%3E%3Crect x='12' y='24' width='40' height='16' rx='8' fill='%23f7f5ef'/%3E%3Cpath d='M12 32a8 8 0 0 1 8-8h12v16H20a8 8 0 0 1-8-8z' fill='%23e9a84e'/%3E%3C/svg%3E";i.onerror=null;};
+})();
+
+/* ---------- views ---------- */
+let view='home';
+function go(v){
+  view=v;
+  $('#home').hidden = v!=='home';
+  $('#list').hidden = v!=='list';
+  $('#detail').hidden = v!=='detail';
+  $('#backBtn').classList.toggle('show', v!=='home');
+  window.scrollTo({top:0});
+}
+$('#backBtn').onclick=()=>go('home');
+$('#homeLink').onclick=e=>{e.preventDefault();go('home');};
+
+/* chips */
+POPULAR.slice(0,6).forEach(s=>{
+  const li=el('li'); const b=el('button','chip',s); b.type='button';
+  b.onclick=()=>{$('#q').value=s;search(s);}; li.appendChild(b); $('#chips').appendChild(li);
+});
+
+/* categories */
+CATS.forEach(c=>{
+  const b=el('button','cat'); b.type='button';
+  const ic=el('div','ic'); ic.style.background=c.bg; ic.style.color='#0f6b52'; ic.innerHTML=icon(c.id);
+  const t=el('div');
+  t.appendChild(el('div','nm',c.nm));
+  t.appendChild(el('div','ct',c.drugs.length+' دواء'));
+  b.appendChild(ic); b.appendChild(t);
+  b.onclick=()=>openCat(c);
+  $('#cats').appendChild(b);
+});
+
+/* popular */
+POPULAR.forEach(d=>{
+  const b=el('button','row'); b.type='button';
+  const t=el('div','txt');
+  t.appendChild(el('div','t1',d));
+  const c=CATS.find(x=>x.drugs.indexOf(d)>-1);
+  const sub=el('div','t2',c?c.nm:'دليل الأدوية');
+  t.appendChild(sub);
+  b.appendChild(t); b.appendChild(el('div','arw','‹'));
+  b.onclick=()=>openDrug(d);
+  $('#popular').appendChild(b);
+});
+
+/* ---------- API ---------- */
+function buildUrl(q){
+  const v=encodeURIComponent('"'+q+'"');
+  const s=['openfda.generic_name','openfda.brand_name','openfda.substance_name'].map(f=>f+':'+v).join('+OR+');
+  return API+'?search='+s+'&limit=15';
+}
+async function fetchDrug(q){
+  const res=await fetch(buildUrl(q));
+  if(res.status===404) return null;
+  if(!res.ok) throw new Error('HTTP '+res.status);
+  const d=await res.json();
+  return d.results||[];
+}
+function scoreFor(q,r){
+  const of=r.openfda||{}, ql=q.toLowerCase();
+  const g=(first(of.generic_name)||'').toLowerCase(), b=(first(of.brand_name)||'').toLowerCase();
+  let n=0;
+  if(g===ql)n+=4; if(b===ql)n+=4;
+  if(g.startsWith(ql))n+=2; if(b.startsWith(ql))n+=2;
+  if(g.includes(' and ')||g.includes('+'))n-=3;
+  return n;
+}
+function dedupe(items,q){
+  const seen=new Set(), out=[];
+  for(const r of items){
+    const of=r.openfda||{};
+    const k=(first(of.generic_name)||first(of.brand_name)||'').toLowerCase();
+    if(!k||seen.has(k))continue;
+    seen.add(k); out.push(r);
+  }
+  out.sort((a,b)=>scoreFor(q,b)-scoreFor(q,a));
+  return out;
+}
+
+/* ---------- search ---------- */
+let t=null;
+$('#q').addEventListener('input',e=>{
+  const v=e.target.value.trim();
+  clearTimeout(t);
+  if(v.length<2){ $('#homeResults').innerHTML=''; $('#browse').hidden=false; return; }
+  t=setTimeout(()=>search(v),450);
+});
+
+async function search(q){
+  const box=$('#homeResults');
+  $('#browse').hidden=true;
+  box.innerHTML=''; box.appendChild(el('div','msg','بدور…'));
+  try{
+    const raw=await fetchDrug(q);
+    if(!raw){ box.innerHTML=''; box.appendChild(el('div','msg err','مفيش نتايج. جرب الاسم العلمي بالإنجليزي.')); return; }
+    const items=dedupe(raw,q);
+    box.innerHTML='';
+    if(!items.length){ box.appendChild(el('div','msg','مفيش نتايج.')); return; }
+    box.appendChild(el('div','msg cnt',items.length+' نتيجة'));
+    items.forEach(r=>box.appendChild(drugRow(r)));
+  }catch(err){
+    box.innerHTML=''; box.appendChild(el('div','msg err','مشكلة في الاتصال. جرب تاني.'));
+  }
+}
+
+function drugRow(r){
+  const of=r.openfda||{};
+  const brand=first(of.brand_name)||first(of.generic_name)||'—';
+  const gen=first(of.generic_name)||first(of.substance_name)||'';
+  const cls=first(of.pharm_class_epc)||first(of.pharm_class_moa)||'';
+  const b=el('button','row'); b.type='button';
+  const t=el('div','txt');
+  t.appendChild(el('div','t1',brand));
+  if(gen&&gen!==brand) t.appendChild(el('div','t2',gen));
+  if(cls) t.appendChild(el('span','tag',cls));
+  b.appendChild(t); b.appendChild(el('div','arw','‹'));
+  b.onclick=()=>showDetail(r,brand,gen,cls);
+  return b;
+}
+
+/* ---------- category list ---------- */
+function openCat(c){
+  $('#listTitle').textContent=c.nm;
+  $('#listSub').textContent=c.drugs.length+' دواء — دوس على أي واحد يجيبلك بياناته الرسمية.';
+  const body=$('#listBody'); body.innerHTML='';
+  c.drugs.forEach(d=>{
+    const b=el('button','row'); b.type='button';
+    const t=el('div','txt');
+    t.appendChild(el('div','t1',d));
+    b.appendChild(t); b.appendChild(el('div','arw','‹'));
+    b.onclick=()=>openDrug(d);
+    body.appendChild(b);
+  });
+  go('list');
+}
+
+async function openDrug(name){
+  $('#detailBody').innerHTML='';
+  const wrap=$('#detailBody');
+  wrap.appendChild(el('div','msg','بجيب بيانات '+name+'…'));
+  go('detail');
+  try{
+    const raw=await fetchDrug(name);
+    if(!raw){ wrap.innerHTML=''; wrap.appendChild(el('div','msg err','مفيش بيانات للدواء ده في القاعدة.')); return; }
+    const r=dedupe(raw,name)[0];
+    const of=r.openfda||{};
+    const brand=first(of.brand_name)||first(of.generic_name)||name;
+    const gen=first(of.generic_name)||first(of.substance_name)||'';
+    const cls=first(of.pharm_class_epc)||first(of.pharm_class_moa)||'';
+    renderDetail(r,brand,gen,cls);
+  }catch(e){
+    wrap.innerHTML=''; wrap.appendChild(el('div','msg err','مشكلة في الاتصال. جرب تاني.'));
+  }
+}
+
+function renderDetail(r,brand,gen,cls){
+  const d=$('#detailBody'); d.innerHTML='';
+  const of=r.openfda||{};
+  const hero=el('div','hero');
+  hero.appendChild(el('div','h1',brand));
+  if(gen&&gen!==brand) hero.appendChild(el('div','h2',gen));
+  const facts=el('div','facts');
+  [first(of.route), first(of.product_type), cls].filter(Boolean).forEach(f=>facts.appendChild(el('span','fact',f)));
+  if(facts.children.length) hero.appendChild(facts);
+  d.appendChild(hero);
+
+  let shown=0;
+  SECTIONS.forEach(([k,label])=>{
+    const raw=String(first(r[k])||'').replace(/\r/g,'')
+      .replace(/^\s*\d+\s+(?:[A-Z][A-Z0-9\/&,.:\-]*\s+){1,8}/,'')
+      .replace(/\n{3,}/g,'\n\n').trim();
+    if(!raw) return;
+    shown++;
+    const card=el('section','card');
+    card.appendChild(el('h3',null,label));
+    const p=el('div','en'+(raw.length>600?' cl':''),raw);
+    card.appendChild(p);
+    if(raw.length>600){
+      const btn=el('button','more','اقرأ المزيد'); btn.type='button';
+      btn.onclick=()=>{p.classList.toggle('cl');btn.textContent=p.classList.contains('cl')?'اقرأ المزيد':'أقل';};
+      card.appendChild(btn);
+    }
+    d.appendChild(card);
+  });
+  if(!shown) d.appendChild(el('div','msg','اللافتة دي مفيهاش تفاصيل كفاية.'));
+
+  const src=el('p','note');
+  src.appendChild(document.createTextNode('المصدر: '));
+  const a=el('a',null,'openFDA drug label'); a.href='https://open.fda.gov/apis/drug/label/'; a.target='_blank'; a.rel='noopener';
+  src.appendChild(a);
+  const ndc=first(of.product_ndc); if(ndc) src.appendChild(document.createTextNode(' — NDC '+ndc));
+  d.appendChild(src);
+}
+
+/* deep link: #metformin (search) or #d:metformin (detail) */
+function boot(){
+  const h=decodeURIComponent((location.hash||'').replace(/^#/,'')).trim();
+  if(!h) return;
+  if(h.indexOf('d:')===0){ openDrug(h.slice(2).trim()); return; }
+  $('#q').value=h; search(h);
+}
+boot();
+window.addEventListener('hashchange',()=>{
+  const h=decodeURIComponent((location.hash||'').replace(/^#/,'')).trim();
+  if(!h) return;
+  if(h.indexOf('d:')===0) openDrug(h.slice(2).trim());
+  else { $('#q').value=h; search(h); }
+});
+</script>
+</body>
+</html>

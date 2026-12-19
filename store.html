@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0f766e" />
+<title>صيدلية شفاء | متجر تجريبي - Goals Pharmacy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #0284c7;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Cairo", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header & Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-light);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 72px;
+      background: radial-gradient(circle at top right, #e0f2fe 0%, transparent 45%),
+                  radial-gradient(circle at bottom left, #ccfbf1 0%, transparent 45%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.25;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 26px;
+      max-width: 560px;
+    }
+
+    .search-box {
+      display: flex;
+      background: var(--surface);
+      padding: 8px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      max-width: 540px;
+    }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      background: transparent;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .stat-item {
+      background: var(--bg);
+      padding: 16px;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.4rem;
+      color: var(--primary);
+    }
+
+    .stat-item span {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .rx-banner {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      padding: 22px;
+      border-radius: 18px;
+    }
+
+    .rx-banner h3 {
+      margin-bottom: 6px;
+      font-size: 1.25rem;
+    }
+
+    .rx-banner p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .rx-banner .btn {
+      background: #fff;
+      color: var(--primary-dark);
+      width: 100%;
+    }
+
+    /* Sections */
+    section {
+      padding: 68px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 42px;
+    }
+
+    .section-head h2 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    /* Categories */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      text-align: center;
+      transition: 0.25s ease;
+    }
+
+    .cat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: var(--primary-light);
+    }
+
+    .cat-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: var(--primary-light);
+      display: grid;
+      place-items: center;
+      font-size: 1.7rem;
+    }
+
+    .cat-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .cat-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Products */
+    .products-section {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .product-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.25s ease;
+    }
+
+    .product-card:hover {
+      box-shadow: var(--shadow);
+    }
+
+    .product-img {
+      height: 150px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f0fdfa, #e0f2fe);
+      display: grid;
+      place-items: center;
+      font-size: 3rem;
+      margin-bottom: 14px;
+    }
+
+    .product-tag {
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .product-card h3 {
+      font-size: 1.05rem;
+      margin: 4px 0 8px;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    /* Features */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      padding: 26px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .feature-card h3 {
+      margin: 10px 0 6px;
+      font-size: 1.15rem;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* CTA */
+    .cta-box {
+      background: linear-gradient(135deg, #0f172a, #115e59);
+      color: #fff;
+      border-radius: 24px;
+      padding: 46px 32px;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-size: 1.9rem;
+      margin-bottom: 10px;
+    }
+
+    .cta-box p {
+      color: #cbd5e1;
+      margin-bottom: 22px;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 36px 0 22px;
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .search-box {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .search-box .btn {
+        width: 100%;
+      }
+    }
+  
+    /* ---- additions ---- */
+    .demo-bar{background:#0f172a;color:#e2e8f0;font-size:12px;text-align:center;padding:7px 12px}
+    .cat-card{cursor:pointer}
+    .cat-card.on{border-color:var(--primary);background:var(--primary-light)}
+    .grid-4.products{grid-template-columns:repeat(4,1fr)}
+    .product-card .btn.add{padding:8px 14px;font-size:.9rem;background:var(--primary);color:#fff}
+    .product-img svg{width:46px;height:46px;stroke:#0f766e;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    .cat-icon svg{width:28px;height:28px;stroke:#0f766e;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .sitem .th svg{width:22px;height:22px;stroke:#0f766e;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .product-card .btn.add:active{background:var(--primary-dark)}
+    .empty-note{grid-column:1/-1;text-align:center;color:var(--muted);padding:44px 10px;background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius)}
+    .reset{font-size:.85rem;color:var(--primary);font-weight:700;cursor:pointer;background:none;border:none;font-family:inherit}
+    /* cart */
+    .fab{position:fixed;left:18px;bottom:18px;z-index:120;width:58px;height:58px;border-radius:18px;background:var(--primary);color:#fff;
+      display:grid;place-items:center;box-shadow:0 12px 26px rgba(15,118,110,.36);border:none;cursor:pointer}
+    .fab svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .fab-n{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:999px;background:#e11d48;color:#fff;
+      font-size:12px;font-weight:800;display:grid;place-items:center;padding:0 5px;border:2px solid #fff}
+    .fab-n[hidden]{display:none}
+    .sheet-bg{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:130;opacity:0;pointer-events:none;transition:.2s}
+    .sheet-bg.on{opacity:1;pointer-events:auto}
+    .sheet{position:fixed;left:0;right:0;bottom:0;z-index:131;background:#fff;border-radius:24px 24px 0 0;
+      transform:translateY(103%);transition:transform .26s cubic-bezier(.2,.8,.2,1);max-height:84vh;display:flex;flex-direction:column;
+      padding-bottom:env(safe-area-inset-bottom)}
+    .sheet.on{transform:none}
+    .sheet-h{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border)}
+    .sheet-h h3{font-size:1.1rem;font-weight:800}
+    .sheet-x{font-size:1.6rem;line-height:1;color:var(--muted);background:none;border:none;cursor:pointer}
+    .sheet-items{overflow:auto;padding:8px 22px;flex:1}
+    .sitem{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+    .sitem:last-child{border-bottom:none}
+    .sitem .th{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:linear-gradient(135deg,#f0fdfa,#e0f2fe);display:grid;place-items:center;font-size:1.3rem}
+    .sitem .inf{flex:1;min-width:0}
+    .sitem .inf b{display:block;font-size:.95rem}
+    .sitem .inf span{font-size:.8rem;color:var(--muted)}
+    .qty{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:4px 9px}
+    .qty button{font-size:1.1rem;font-weight:800;color:var(--primary);background:none;border:none;cursor:pointer;width:16px;line-height:1}
+    .qty span{font-size:.9rem;font-weight:700;min-width:12px;text-align:center}
+    .sheet-f{padding:16px 22px 20px;border-top:1px solid var(--border)}
+    .sheet-total{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:1rem;font-weight:700}
+    .sheet-total b{font-size:1.25rem;color:var(--primary-dark)}
+    .sheet-f .go{width:100%;padding:14px;border-radius:14px;background:var(--primary);color:#fff;font-weight:800;font-size:1rem;border:none;cursor:pointer;font-family:inherit}
+    .sheet-f .note{font-size:.78rem;color:var(--muted);text-align:center;margin-top:9px}
+    .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,16px);background:#0f172a;color:#fff;font-size:.85rem;font-weight:700;
+      padding:11px 18px;border-radius:999px;opacity:0;transition:.22s;z-index:140;pointer-events:none;white-space:nowrap}
+    .toast.on{opacity:1;transform:translate(-50%,0)}
+    @media (max-width: 992px){
+      .grid-4.products{grid-template-columns:repeat(3,1fr)}
+    }
+    @media (max-width: 720px){
+      .grid-4.products{grid-template-columns:repeat(2,1fr)}
+      .hero{padding:44px 0 48px}
+      section{padding:44px 0}
+      .hero h1{font-size:1.85rem}
+      .cat-card{padding:18px 12px}
+      .cat-icon{width:48px;height:48px;font-size:1.4rem}
+      .product-img{height:120px;font-size:2.4rem}
+    }
+
+    @media (max-width: 640px){
+      #cats.grid-4{grid-template-columns:repeat(2,1fr)}
+      .cat-card p{font-size:.8rem}
+      .section-head{margin-bottom:26px}
+      .product-card{padding:13px}
+      .product-card h3{font-size:.92rem}
+      .product-footer{gap:6px}
+      .product-card .btn.add{padding:7px 10px;font-size:.78rem}
+      .product-footer .price{font-size:.95rem}
+      .footer{padding:26px 0 18px}
+    }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">نموذج تجريبي — المنتجات والأسعار للعرض فقط، مفيش بيع أو دفع حقيقي</div>
+
+<header>
+  <div class="container nav">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">+</span>
+      <span>صيدلية شفاء</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#categories">التصنيفات</a></li>
+      <li><a href="#products">المنتجات</a></li>
+      <li><a href="drugs.html">دليل الأدوية</a></li>
+      <li><a href="index.html">ملفات الكلية</a></li>
+    </ul>
+    <a href="#products" class="btn btn-primary">تصفح الأدوية</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge">توصيل سريع خلال 30 دقيقة</span>
+      <h1>صحتك وأدويتك بين يديك في أي وقت</h1>
+      <p>اطلب أدويتك، المكملات الغذائية، ومنتجات العناية الشخصية أونلاين بسهولة مع استشارة صيدلي مختص وضمان جودة المنتجات.</p>
+
+      <form class="search-box" id="searchForm" onsubmit="return false;">
+        <input id="q" type="text" placeholder="ابحث عن اسم الدواء، الفيتامين، أو المادة الفعالة..." autocomplete="off" />
+        <button type="submit" class="btn btn-primary">بحث</button>
+      </form>
+
+      <div class="hero-actions">
+        <a href="#products" class="btn btn-primary">اطلب الآن</a>
+        <a href="drugs.html" class="btn btn-outline">دليل الأدوية</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="rx-banner">
+        <h3>هل لديك روشتة طبية؟</h3>
+        <p>ارفع صورة الروشتة وسيقوم الصيدلي بمراجعتها وتجهيز طلبك فوراً.</p>
+        <button class="btn" type="button" id="rxBtn">ارفع صورة الروشتة</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><strong>18</strong><span>صنف في النموذج</span></div>
+        <div class="stat-item"><strong>24/7</strong><span>خدمة ودعم صيدلي</span></div>
+        <div class="stat-item"><strong>100%</strong><span>منتجات أصلية</span></div>
+        <div class="stat-item"><strong>30 د</strong><span>متوسط التوصيل</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="categories">
+  <div class="container">
+    <div class="section-head">
+      <h2>تصفح حسب التصنيف</h2>
+      <p>كل احتياجاتك الطبية واليومية منظمة في أقسام واضحة لسهولة الوصول.</p>
+    </div>
+    <div class="grid-4" id="cats">
+      <div class="cat-card" data-cat="الأدوية"><div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="7" rx="3.5"/><path d="M12 9v7"/></svg></div><h3>الأدوية والعلاجات</h3><p>مسكنات، أدوية برد، وعلاجات مزمنة</p></div>
+      <div class="cat-card" data-cat="الفيتامينات"><div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14 1 9-4 15-12 15H5z"/><path d="M9 15c2-3 5-5 8-6"/></svg></div><h3>الفيتامينات والمكملات</h3><p>مناعة، طاقة، وفيتامينات يومية</p></div>
+      <div class="cat-card" data-cat="العناية"><div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3.6l1.8 3.2v9.2a2 2 0 0 1-2 2H9.2a2 2 0 0 1-2-2v-9.2L9 6.6V3Z"/><path d="M7.2 13h9.6"/></svg></div><h3>العناية بالبشرة والشعر</h3><p>منتجات طبية مرطبة وعناية يومية</p></div>
+      <div class="cat-card" data-cat="الأجهزة"><div class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M9.5 8h5M9.5 12h5M9.5 16h3"/></svg></div><h3>الأجهزة الطبية</h3><p>قياس ضغط، سكر، وموازين حرارة</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="products" class="products-section">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="secTitle">المنتجات الأكثر مبيعاً</h2>
+      <p id="secSub">مجموعة مختارة من الأصناف المتوفرة للطلب الفوري.</p>
+      <button class="reset" id="resetBtn" type="button" hidden>عرض كل المنتجات</button>
+    </div>
+    <div class="grid-4 products" id="grid"></div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <h2>لماذا تختار صيدلية شفاء؟</h2>
+      <p>نوفر لك تجربة طلب آمنة وموثوقة بإشراف صيادلة متخصصين.</p>
+    </div>
+    <div class="grid-3">
+      <div class="feature-card"><h3>🚀 توصيل سريع وآمن</h3><p>تغليف محكم يحفظ الأدوية في درجة حرارة مناسبة مع توصيل سريع لباب المنزل.</p></div>
+      <div class="feature-card"><h3>👨‍⚕️ استشارة صيدلي مجانية</h3><p>تواصل مع الصيدلي مباشرة للاستفسار عن الجرعات أو التفاعلات الدوائية.</p></div>
+      <div class="feature-card"><h3>✅ جودة وموثوقية 100%</h3><p>جميع المنتجات مرخصة ومخزنة وفق أعلى معايير السلامة الدوائية.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="cta-box">
+      <h2>محتاج تعرف جرعة أو تداخل دوائي؟</h2>
+      <p>دليل الأدوية بيجيب المعلومات من قاعدة FDA الرسمية، بالاسم العلمي أو التجاري.</p>
+      <a href="drugs.html" class="btn btn-primary">افتح دليل الأدوية</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 صيدلية شفاء — صفحة تجريبية للعرض فقط · <a href="index.html" style="color:#93c5fd">ملفات الكلية</a> · <a href="drugs.html" style="color:#93c5fd">دليل الأدوية</a></p>
+  </div>
+</footer>
+
+<button class="fab" id="fab" type="button" aria-label="السلة">
+  <svg viewBox="0 0 24 24"><path d="M4 5h2l2.2 10.2h9.6L20 8H7"/><circle cx="10" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg>
+  <i class="fab-n" id="fabN" hidden>0</i>
+</button>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="السلة">
+  <div class="sheet-h"><h3>سلة الطلب</h3><button class="sheet-x" id="sheetX" aria-label="قفل">×</button></div>
+  <div class="sheet-items" id="sheetItems"></div>
+  <div class="sheet-f">
+    <div class="sheet-total"><span>الإجمالي</span><b id="sum">0 ج.م</b></div>
+    <button class="go" id="checkout" type="button">إتمام الطلب</button>
+    <p class="note">صفحة تجريبية — مفيش دفع أو توصيل حقيقي.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var P=[
+ {id:1, n:'باراسيتامول 500 مجم', k:'الأدوية', p:18,  pk:'شريط 20 قرص', ic:'pill'},
+ {id:2, n:'إيبوبروفين 400 مجم', k:'الأدوية', p:24,  pk:'شريط 20 قرص', ic:'pill'},
+ {id:3, n:'ديكلوفيناك جل', k:'الأدوية', p:38,  pk:'أنبوب 30 جم', ic:'tube'},
+ {id:4, n:'أموكسيسيلين 500 مجم', k:'الأدوية', p:42, pk:'12 كبسولة', ic:'pill'},
+ {id:5, n:'أزيثرومايسين 500 مجم', k:'الأدوية', p:78, pk:'3 أقراص', ic:'pill'},
+ {id:6, n:'أوميبرازول 20 مجم', k:'الأدوية', p:35, pk:'14 كبسولة', ic:'pill'},
+ {id:7, n:'محلول معالجة الجفاف', k:'الأدوية', p:30, pk:'10 أكياس', ic:'drop'},
+ {id:8, n:'لوراتادين 10 مجم', k:'الأدوية', p:22, pk:'10 أقراص', ic:'pill'},
+ {id:9, n:'قطرة أنف أوتريفين', k:'الأدوية', p:26, pk:'قطرة 15 مل', ic:'drop'},
+ {id:10,n:'فيتامين سي 1000 فوار', k:'الفيتامينات', p:65, pk:'20 قرص فوار', ic:'bottle'},
+ {id:11,n:'فيتامين د 50000', k:'الفيتامينات', p:48, pk:'8 كبسولات', ic:'pill'},
+ {id:12,n:'أوميجا 3', k:'الفيتامينات', p:190, pk:'30 كبسولة', ic:'leaf'},
+ {id:13,n:'شراب حديد للأطفال', k:'الفيتامينات', p:95, pk:'زجاجة 120 مل', ic:'bottle'},
+ {id:14,n:'مرطب بشرة طبي', k:'العناية', p:120, pk:'100 مل', ic:'tube'},
+ {id:15,n:'غسول يدين مطهر', k:'العناية', p:45, pk:'500 مل', ic:'bottle'},
+ {id:16,n:'كمامات طبية', k:'العناية', p:60, pk:'علبة 50', ic:'mask'},
+ {id:17,n:'ترمومتر ديجيتال', k:'الأجهزة', p:185, pk:'جهاز', ic:'device'},
+ {id:18,n:'جهاز قياس ضغط', k:'الأجهزة', p:750, pk:'جهاز', ic:'device'}
+];
+
+
+var ICONS={
+ pill:'<rect x="3" y="9" width="18" height="7" rx="3.5"/><path d="M12 9v7"/>',
+ bottle:'<path d="M9 3h6v3.5l1.8 3.2v9.3a2 2 0 0 1-2 2H9.2a2 2 0 0 1-2-2v-9.3L9 6.5V3Z"/><path d="M7.2 13h9.6"/>',
+ tube:'<path d="M9 3h6v3.6l1.8 3.2v9.2a2 2 0 0 1-2 2H9.2a2 2 0 0 1-2-2v-9.2L9 6.6V3Z"/>',
+ drop:'<path d="M12 3s6 6.2 6 10a6 6 0 0 1-12 0c0-3.8 6-10 6-10z"/>',
+ leaf:'<path d="M5 19c0-8 5-13 14-14 1 9-4 15-12 15H5z"/><path d="M9 15c2-3 5-5 8-6"/>',
+ mask:'<path d="M4 9h16"/><path d="M7 9c0 6 2 9 5 9s5-3 5-9"/>',
+ device:'<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M9.5 8h5M9.5 12h5M9.5 16h3"/>'
+};
+function ico(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[k]||ICONS.pill)+'</svg>';}
+
+var cart=load(), cur='', q='';
+
+function load(){try{return JSON.parse(localStorage.getItem('gp_cart')||'{}')}catch(e){return {}}}
+function save(){try{localStorage.setItem('gp_cart',JSON.stringify(cart))}catch(e){}}
+function money(v){return v.toLocaleString('en-US')+' ج.م'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+function render(){
+  var list=P.filter(function(x){
+    var okC = !cur || x.k===cur;
+    var okQ = !q || (x.n+' '+x.k).toLowerCase().indexOf(q)>-1;
+    return okC && okQ;
+  });
+  var g=document.getElementById('grid'); g.innerHTML='';
+  document.getElementById('secTitle').textContent = cur ? cur : 'المنتجات الأكثر مبيعاً';
+  document.getElementById('secSub').textContent = list.length+' صنف'+(q?' مطابق للبحث':'')+' — اضغط "أضف للسلة" وكمّل طلبك.';
+  document.getElementById('resetBtn').hidden = !cur && !q;
+  Array.prototype.forEach.call(document.querySelectorAll('.cat-card'),function(c){
+    c.classList.toggle('on', c.getAttribute('data-cat')===cur);
+  });
+  if(!list.length){
+    g.innerHTML='<div class="empty-note">مفيش نتايج للبحث ده. جرّب اسم تاني أو قسم مختلف.</div>';
+    return;
+  }
+  list.forEach(function(x){
+    var d=document.createElement('div'); d.className='product-card';
+    d.innerHTML='<div><div class="product-img">'+ico(x.ic)+'</div>'+
+      '<span class="product-tag">'+esc(x.k)+'</span>'+
+      '<h3>'+esc(x.n)+'</h3>'+
+      '<p style="font-size:.85rem;color:var(--muted);margin-top:2px">'+esc(x.pk)+'</p></div>'+
+      '<div class="product-footer"><span class="price">'+money(x.p)+'</span>'+
+      '<button class="btn add" type="button">أضف للسلة</button></div>';
+    d.querySelector('.add').onclick=function(){add(x.id)};
+    g.appendChild(d);
+  });
+}
+
+function add(id){
+  cart[id]=(cart[id]||0)+1; save(); paintN();
+  var it=P.filter(function(x){return x.id===id})[0];
+  toast('اتضاف: '+it.n);
+}
+function paintN(){
+  var n=Object.keys(cart).reduce(function(s,k){return s+cart[k]},0);
+  var b=document.getElementById('fabN'); b.textContent=n; b.hidden = n===0;
+}
+function paintCart(){
+  var box=document.getElementById('sheetItems'); box.innerHTML='';
+  var ids=Object.keys(cart), sum=0;
+  if(!ids.length) box.innerHTML='<p style="text-align:center;color:var(--muted);padding:38px 0">السلة فاضية.</p>';
+  ids.forEach(function(id){
+    var x=P.filter(function(y){return String(y.id)===String(id)})[0]; if(!x)return;
+    var qn=cart[id]; sum+=x.p*qn;
+    var row=document.createElement('div'); row.className='sitem';
+    row.innerHTML='<span class="th">'+ico(x.ic)+'</span>'+
+      '<div class="inf"><b>'+esc(x.n)+'</b><span>'+money(x.p)+' للقطعة</span></div>'+
+      '<div class="qty"><button type="button" data-m="-1">−</button><span>'+qn+'</span><button type="button" data-m="1">+</button></div>';
+    Array.prototype.forEach.call(row.querySelectorAll('.qty button'),function(btn){
+      btn.onclick=function(){
+        var d=parseInt(btn.getAttribute('data-m'),10);
+        cart[id]+=d; if(cart[id]<1) delete cart[id];
+        save(); paintN(); paintCart();
+      };
+    });
+    box.appendChild(row);
+  });
+  document.getElementById('sum').textContent=money(sum);
+}
+function openSheet(){paintCart();document.getElementById('sheet').classList.add('on');document.getElementById('sheetBg').classList.add('on')}
+function closeSheet(){document.getElementById('sheet').classList.remove('on');document.getElementById('sheetBg').classList.remove('on')}
+var tt;
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},1700)}
+
+document.getElementById('fab').onclick=openSheet;
+document.getElementById('sheetX').onclick=closeSheet;
+document.getElementById('sheetBg').onclick=closeSheet;
+document.getElementById('checkout').onclick=function(){
+  if(!Object.keys(cart).length){toast('السلة فاضية');return;}
+  toast('ده نموذج تجريبي — مفيش طلب حقيقي');
+};
+document.getElementById('rxBtn').onclick=function(){toast('النموذج ده مفيهوش رفع روشتة حقيقي')};
+document.getElementById('resetBtn').onclick=function(){cur='';document.getElementById('q').value='';q='';render()};
+document.getElementById('q').addEventListener('input',function(e){q=e.target.value.trim().toLowerCase();render()});
+Array.prototype.forEach.call(document.querySelectorAll('.cat-card'),function(c){
+  c.onclick=function(){
+    var v=c.getAttribute('data-cat');
+    cur = (cur===v) ? '' : v;
+    render();
+    document.getElementById('products').scrollIntoView({behavior:'smooth',block:'start'});
+  };
+});
+
+render(); paintN();
+if(location.hash==='#cart') openSheet();
+</script>
+</body>
+</html>
