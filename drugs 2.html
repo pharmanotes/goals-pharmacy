@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6b52">
+<title>دليل الأدوية — Goals Pharmacy</title>
+<meta name="description" content="بحث عن الأدوية ببيانات اللافتة الرسمية من openFDA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f7f5; --surface:#fff; --ink:#15211b; --muted:#65766d;
+  --accent:#0f6b52; --accent-2:#1a8a63; --line:#e2e8e4; --warn:#b45309;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16px; line-height:1.7;
+  -webkit-text-size-adjust:100%;
+  padding-bottom:calc(24px + env(safe-area-inset-bottom));
+}
+a{color:var(--accent)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(245,247,245,.92);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--line)}
+.topbar-inner{display:flex;align-items:center;gap:12px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand-mark{width:36px;height:36px;border-radius:10px;object-fit:cover;display:block;flex:0 0 36px}
+.brand-name{font-weight:700;font-size:16px;line-height:1.2}
+.brand-sub{font-size:12px;color:var(--muted);line-height:1.2}
+h1{font-size:22px;margin:18px 0 6px;font-weight:700}
+.lead{color:var(--muted);font-size:14px;margin:0 0 16px}
+.search{display:flex;gap:8px;margin:0 0 10px}
+#q{
+  flex:1;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);
+  border-radius:12px;background:var(--surface);color:var(--ink);direction:ltr;text-align:start;
+}
+#q:focus{outline:2px solid var(--accent-2);outline-offset:1px}
+button.go{
+  font:inherit;font-weight:700;padding:12px 18px;border:0;border-radius:12px;
+  background:var(--accent);color:#fff;cursor:pointer;
+}
+button.go:active{background:var(--accent-2)}
+button.go:disabled{opacity:.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.chip{
+  font:inherit;font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;direction:ltr;
+}
+.chip:active{background:#eef3ef}
+.msg{padding:14px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:14px}
+.msg.error{border-color:#f3d6d6;background:#fdf4f4;color:#9b2c2c}
+.card{
+  display:block;width:100%;text-align:start;font:inherit;cursor:pointer;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;margin:0 0 10px;color:var(--ink);
+}
+.card:active{background:#f2f6f3}
+.card .brand-en{font-weight:700;direction:ltr;text-align:start;font-size:16px}
+.card .gen-en{font-size:13px;color:var(--muted);direction:ltr;text-align:start;margin-top:2px}
+.card .tag{display:inline-block;font-size:11px;color:var(--accent);background:#e8f2ec;border-radius:6px;padding:2px 8px;margin-top:8px}
+.back{
+  font:inherit;font-size:14px;background:none;border:0;color:var(--accent);
+  padding:10px 0;cursor:pointer;font-weight:600;
+}
+.dhead{margin:6px 0 4px}
+.dhead .b{font-size:22px;font-weight:700;direction:ltr;text-align:start}
+.dhead .g{font-size:14px;color:var(--muted);direction:ltr;text-align:start}
+.sec{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.sec h2{font-size:15px;margin:0 0 8px;color:var(--accent);font-weight:700}
+.sec .en{direction:ltr;text-align:start;font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.sec .en.clamped{max-height:220px;overflow:hidden;position:relative}
+.sec .en.clamped:after{content:'';position:absolute;inset-inline:0;bottom:0;height:60px;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff)}
+.more{font:inherit;font-size:13px;background:none;border:0;color:var(--accent);padding:8px 0 0;cursor:pointer;font-weight:600}
+.note{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:24px;padding-top:14px}
+.src{font-size:13px;margin-top:10px}
+footer{color:var(--muted);font-size:12px;text-align:center;margin:26px 0 0}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="./">
+      <img class="brand-mark" id="brandMark" alt="" width="36" height="36">
+      <span>
+        <span class="brand-name">Goals Pharmacy</span><br>
+        <span class="brand-sub">دليل الأدوية</span>
+      </span>
+    </a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="searchView">
+    <h1>دور على دواء</h1>
+    <p class="lead">اكتب الاسم العلمي أو التجاري بالإنجليزي. البيانات من اللافتة الرسمية لـ FDA.</p>
+
+    <form class="search" id="form" autocomplete="off">
+      <input id="q" type="search" placeholder="metformin, augmentin, omeprazole…" dir="ltr" autocapitalize="none" autocorrect="off" spellcheck="false">
+      <button class="go" id="go" type="submit">بحث</button>
+    </form>
+
+    <div class="chips" id="chips"></div>
+    <div id="results"></div>
+  </section>
+
+  <section id="detailView" hidden>
+    <button class="back" id="back">← رجوع للبحث</button>
+    <div id="detail"></div>
+  </section>
+
+  <p class="note">
+    كل المعلومات هنا من اللافتة الرسمية (Drug Label) المنشورة على openFDA. دي أداة للمذاكرة والمراجعة، مش بديل عن الطبيب أو الصيدلي، والجرعات لازم تتراجع من مصدرك الرسمي.
+  </p>
+  <footer>Goals Pharmacy — دليل الأدوية</footer>
+</main>
+
+<script>
+const API = 'https://api.fda.gov/drug/label.json';
+const SECTIONS = [
+  ['boxed_warning', 'تحذير في إطار'],
+  ['indications_and_usage', 'الاستخدام'],
+  ['dosage_and_administration', 'الجرعة وطريقة الاستخدام'],
+  ['dosage_forms_and_strengths', 'الأشكال والتركيزات'],
+  ['contraindications', 'موانع الاستعمال'],
+  ['warnings_and_cautions', 'تحذيرات'],
+  ['drug_interactions', 'التفاعلات الدوائية'],
+  ['adverse_reactions', 'الأعراض الجانبية'],
+  ['use_in_specific_populations', 'استخدام في فئات معينة'],
+  ['pregnancy', 'الحمل'],
+  ['nursing_mothers', 'الرضاعة']
+];
+const SUGGEST = ['paracetamol','metformin','amoxicillin','omeprazole','ibuprofen','atorvastatin','salbutamol','ceftriaxone'];
+
+const $ = s => document.querySelector(s);
+const el = (t, c, txt) => { const n = document.createElement(t); if (c) n.className = c; if (txt != null) n.textContent = txt; return n; };
+
+/* brand mark: reuse the capsule logo from the main site if present, else draw one */
+(function mark(){
+  const img = $('#brandMark');
+  img.src = 'apple-touch-icon.png';
+  img.onerror = () => {
+    const svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f6b52'/><rect x='12' y='24' width='40' height='16' rx='8' fill='%23f7f5ef'/><path d='M12 32a8 8 0 0 1 8-8h12v16H20a8 8 0 0 1-8-8z' fill='%23e9a84e'/></svg>";
+    img.src = 'data:image/svg+xml,' + svg;
+    img.onerror = null;
+  };
+})();
+
+const chips = $('#chips');
+SUGGEST.forEach(s => {
+  const b = el('button', 'chip', s);
+  b.type = 'button';
+  b.onclick = () => { $('#q').value = s; run(s); };
+  chips.appendChild(b);
+});
+
+$('#form').addEventListener('submit', e => { e.preventDefault(); run($('#q').value.trim()); });
+(function fromHash(){
+  const h = decodeURIComponent((location.hash || '').replace(/^#/,'')).trim();
+  if (h) { $('#q').value = h; run(h); }
+})();
+$('#back').onclick = () => { $('#detailView').hidden = true; $('#searchView').hidden = false; window.scrollTo({top:0}); };
+
+function buildUrl(q){
+  const v = encodeURIComponent('"' + q + '"');
+  const search = ['openfda.generic_name','openfda.brand_name','openfda.substance_name']
+    .map(f => f + ':' + v).join('+OR+');
+  return API + '?search=' + search + '&limit=15';
+}
+
+async function run(q){
+  if (!q) return;
+  const box = $('#results');
+  const go = $('#go');
+  box.innerHTML = '';
+  box.appendChild(el('div','msg','بدور…'));
+  go.disabled = true;
+  try {
+    const res = await fetch(buildUrl(q));
+    if (res.status === 404) { box.innerHTML=''; box.appendChild(el('div','msg','مفيش نتايج للاسم ده. جرب الاسم العلمي بالإنجليزي.')); return; }
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const all = data.results || [];
+    if (!all.length) { box.innerHTML=''; box.appendChild(el('div','msg','مفيش نتايج.')); return; }
+    const seen = new Set();
+    const items = [];
+    for (const r of all) {
+      const of = r.openfda || {};
+      const key = (first(of.generic_name) || first(of.brand_name) || '').toLowerCase();
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      items.push(r);
+    }
+    const ql = q.toLowerCase();
+    const score = r => {
+      const of = r.openfda || {};
+      const g = (first(of.generic_name) || '').toLowerCase();
+      const b = (first(of.brand_name) || '').toLowerCase();
+      let n = 0;
+      if (g === ql) n += 4;
+      if (b === ql) n += 4;
+      if (g.startsWith(ql)) n += 2;
+      if (b.startsWith(ql)) n += 2;
+      if (g.includes(' and ') || g.includes('+')) n -= 3;
+      return n;
+    };
+    items.sort((a, b) => score(b) - score(a));
+    box.innerHTML = '';
+    box.appendChild(el('div','msg', items.length + ' نتيجة — دوس على اللي تعايزه'));
+    items.forEach(r => box.appendChild(card(r)));
+  } catch (err) {
+    box.innerHTML = '';
+    box.appendChild(el('div','msg error','حصلت مشكلة في الاتصال. جرب تاني.'));
+  } finally {
+    go.disabled = false;
+  }
+}
+
+function first(a){ return (a && a.length) ? a[0] : ''; }
+
+function card(r){
+  const of = r.openfda || {};
+  const brand = first(of.brand_name) || first(of.generic_name) || '—';
+  const gen = first(of.generic_name) || first(of.substance_name) || '';
+  const b = el('button','card');
+  b.type = 'button';
+  b.appendChild(el('div','brand-en', brand));
+  if (gen && gen !== brand) b.appendChild(el('div','gen-en', gen));
+  const route = first(of.route);
+  if (route) b.appendChild(el('span','tag', route));
+  b.onclick = () => showDetail(r, brand, gen);
+  return b;
+}
+
+function clean(t){
+  return String(t || '')
+    .replace(/\r/g,'')
+    .replace(/\n{3,}/g,'\n\n')
+    .trim();
+}
+
+function showDetail(r, brand, gen){
+  const d = $('#detail');
+  d.innerHTML = '';
+  const head = el('div','dhead');
+  head.appendChild(el('div','b', brand));
+  if (gen && gen !== brand) head.appendChild(el('div','g', gen));
+  d.appendChild(head);
+
+  let shown = 0;
+  SECTIONS.forEach(([key, label]) => {
+    const raw = clean(first(r[key]));
+    if (!raw) return;
+    shown++;
+    const sec = el('section','sec');
+    sec.appendChild(el('h2', null, label));
+    const p = el('div','en' + (raw.length > 700 ? ' clamped' : ''), raw);
+    sec.appendChild(p);
+    if (raw.length > 700) {
+      const btn = el('button','more','اقرأ المزيد');
+      btn.type = 'button';
+      btn.onclick = () => {
+        p.classList.toggle('clamped');
+        btn.textContent = p.classList.contains('clamped') ? 'اقرأ المزيد' : 'أقل';
+      };
+      sec.appendChild(btn);
+    }
+    d.appendChild(sec);
+  });
+
+  if (!shown) d.appendChild(el('div','msg','اللافتة دي مفيهاش تفاصيل كفاية.'));
+
+  const id = first((r.openfda||{}).product_ndc) || '';
+  const src = el('p','src');
+  src.innerHTML = 'المصدر: ';
+  const a = el('a', null, 'openFDA drug label');
+  a.href = 'https://open.fda.gov/apis/drug/label/';
+  a.target = '_blank'; a.rel = 'noopener';
+  src.appendChild(a);
+  if (id) src.appendChild(document.createTextNode(' — NDC ' + id));
+  d.appendChild(src);
+
+  $('#searchView').hidden = true;
+  $('#detailView').hidden = false;
+  window.scrollTo({top:0});
+}
+</script>
+</body>
+</html>
